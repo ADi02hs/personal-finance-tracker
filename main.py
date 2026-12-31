@@ -1,3 +1,5 @@
+from income import add_income
+
 print("================================")
 print("      PERSONAL FINANCE TRACKER")
 print("================================")
@@ -19,15 +21,8 @@ while True:
     choice = input("Enter your choice: ")
 
     if choice == "1":
-
-        income = float(input("Enter your income amount: "))
-
-        balance = balance + income
-
-        transactions.append(f"Income: ₹{income}")
-
-        print("Income added:", income)
-        print("Current balance:", balance)
+        balance = add_income(balance, transactions)
+       
 
     elif choice == "2":
 
