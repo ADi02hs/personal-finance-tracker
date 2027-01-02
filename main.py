@@ -1,20 +1,16 @@
-
-from income import add_income
-from expense import add_expense
+from transaction import Transaction
+from account import Account
 
 print("================================")
-print("      PERSONAL FINANCE TRACKER")
+print("          FINAGENT")
 print("================================")
-print()
-print("Welcome to your personal finance tracker!")
 
-balance = 0.0
+account = Account()
 transactions = []
 
 while True:
 
-    print()
-    print("1. Add Income")
+    print("\n1. Add Income")
     print("2. Add Expense")
     print("3. View Balance")
     print("4. View Transactions")
@@ -22,32 +18,51 @@ while True:
 
     choice = input("Enter your choice: ")
 
-    if choice == "1":
+    if choice == "1" or choice == "2":
 
-        balance = add_income(balance, transactions)
+        if choice == "1":
+            transaction_type = "Income"
+        else:
+            transaction_type = "Expense"
 
-    elif choice == "2":
+        amount = float(input("Enter amount: "))
+        category = input("Enter category: ")
+        description = input("Enter description: ")
+        merchant = input("Enter merchant: ")
 
-        balance = add_expense(balance, transactions)
+        transaction = Transaction(
+            transaction_type,
+            amount,
+            category,
+            description,
+            merchant
+        )
+
+        transactions.append(transaction)
+
+        if transaction_type == "Income":
+            account.add_income(amount)
+        else:
+            account.add_expense(amount)
+
+        print("Transaction added successfully!")
 
     elif choice == "3":
 
-        print("Current balance:", balance)
+        account.display_balance()
 
     elif choice == "4":
 
-        print("\n========== TRANSACTION HISTORY ==========")
+        print("\n===== TRANSACTION HISTORY =====")
 
         for transaction in transactions:
-            print(transaction)
-
-        print("=========================================")
+            transaction.display()
+            print("-------------------------")
 
     elif choice == "5":
 
-        print("Thank you for using Personal Finance Tracker!")
+        print("Thank you for using FinAgent!")
         break
 
     else:
-
-        print("Invalid choice. Please try again.")
+        print("Invalid choice. Try again.")
