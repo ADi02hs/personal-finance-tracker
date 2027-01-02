@@ -25,27 +25,32 @@ while True:
         else:
             transaction_type = "Expense"
 
-        amount = float(input("Enter amount: "))
+        try:
+            amount = float(input("Enter amount: "))
+        except ValueError:
+            print("Please enter a valid number!")
+            continue
+
         category = input("Enter category: ")
         description = input("Enter description: ")
         merchant = input("Enter merchant: ")
 
-        transaction = Transaction(
-            transaction_type,
-            amount,
-            category,
-            description,
-            merchant
-        )
-
-        transactions.append(transaction)
-
         if transaction_type == "Income":
-            account.add_income(amount)
+            accepted = account.add_income(amount)
         else:
-            account.add_expense(amount)
+            accepted = account.add_expense(amount)
 
-        print("Transaction added successfully!")
+        if accepted:
+            transaction = Transaction(
+                transaction_type,
+                amount,
+                category,
+                description,
+                merchant
+            )
+
+            transactions.append(transaction)
+            print("Transaction added successfully!")
 
     elif choice == "3":
 
